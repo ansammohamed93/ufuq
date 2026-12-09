@@ -1,0 +1,125 @@
+/* الهيدر: الاسم في ناحية، وأدوات التحكم في الناحية التانية، وعلى الموبايل
+   القائمة بتفتح لوحدها وتقفل مع السكرول أو تغيير الصفحة. */
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border-block-end: 1px solid transparent;
+  transition: border-color .25s var(--ease), background-color .25s var(--ease);
+}
+.header.is-scrolled { border-block-end-color: var(--border); background: color-mix(in srgb, var(--bg) 97%, transparent); }
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--header-h);
+  transition: min-height .25s var(--ease);
+}
+.header.is-scrolled .header__inner { min-height: 62px; }
+
+.header__brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.header__mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+.header__brand span { display: grid; line-height: 1.15; }
+.header__brand strong {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.header__brand small { font-size: .68rem; letter-spacing: .08em; color: var(--text-soft); }
+
+.header__nav { display: flex; align-items: center; gap: clamp(12px, 2vw, 26px); margin-inline: auto; }
+.header__link { position: relative; padding-block: 6px; font-size: .9rem; font-weight: 600; color: var(--text-soft); }
+.header__link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: inline-start;
+  transition: transform .25s var(--ease);
+}
+.header__link:hover { color: var(--text); }
+.header__link.is-active { color: var(--primary); }
+.header__link.is-active::after { transform: scaleX(1); }
+
+/* زر الحجز داخل القائمة للدرج على الموبايل بس؛ على الديسكتوب فيه زر واحد في الطرف */
+.header__nav .header__nav-cta { display: none; }
+
+.header__tools { display: flex; align-items: center; gap: 8px; }
+.header__icon {
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  height: 36px;
+  padding-inline: 10px;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--pill);
+  cursor: pointer;
+}
+.header__icon--round { min-width: 36px; border-radius: 50%; }
+.header__lang-short { display: none; }
+
+.header__burger {
+  display: none;
+  width: 38px;
+  height: 36px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.header__burger span { display: block; width: 16px; height: 2px; margin: 3px auto; background: var(--text); border-radius: 2px; }
+
+@media (max-width: 560px) {
+  .header__brand small { display: none; }
+  .header__brand strong { font-size: 1rem; }
+  .header__mark { width: 28px; height: 28px; font-size: .9rem; }
+  .header__tools .btn { display: none; }
+  .header__tools { gap: 6px; }
+  .header__icon { min-width: 36px; height: 34px; padding-inline: 7px; }
+  .header__lang-full { display: none; }
+  .header__lang-short { display: inline; font-size: .8rem; }
+  .header__burger { width: 36px; height: 34px; }
+}
+
+@media (max-width: 940px) {
+  .header__nav {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: var(--space-4) var(--gutter) var(--space-5);
+    background: var(--bg);
+    border-block-end: 1px solid var(--border);
+  }
+  .header__nav.is-open { display: flex; }
+  .header__burger { display: block; }
+  .header__link { font-size: 1rem; }
+  .header__nav .header__nav-cta { display: inline-flex; margin-block-start: 10px; }
+}

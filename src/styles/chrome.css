@@ -1,0 +1,32 @@
+/* حاجات ثابتة: زر واتساب وإشعار الديمو اللي بييجي آخر الصفحة. */
+.wa-float { transition: opacity .25s var(--ease), transform .25s var(--ease); }
+body.wa-float-off .wa-float { opacity: 0; pointer-events: none; transform: translateY(10px); }
+.wa-float {
+  position: fixed;
+  inset-block-end: 14px;
+  inset-inline-end: 14px;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: #fff;
+  background: #1faa55;
+  border-radius: 50%;
+  box-shadow: 0 16px 30px -16px rgba(31, 170, 85, .8);
+  transition: transform .2s var(--ease);
+}
+.wa-float:hover { transform: scale(1.05); }
+
+.demo-notice {
+  margin: 0;
+  padding: 14px var(--gutter) 74px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--text-soft);
+  background: var(--bg-alt);
+  border-block-start: 1px solid var(--border);
+}
+@media (min-width: 560px) { .demo-notice { padding-block-end: 18px; } }
+@media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } }
