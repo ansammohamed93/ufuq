@@ -9,7 +9,7 @@ function money(value) {
 }
 
 export default function Home() {
-  const { t } = useLang();
+  const { t, isAr } = useLang();
   const h = t.hero;
   const p = t.properties;
   const items = p.items;
@@ -18,6 +18,9 @@ export default function Home() {
   const low = Math.min(...prices);
   const high = Math.max(...prices);
   const [budget, setBudget] = useState(high);
+  // The input stays LTR in every browser and every language, so the thumb lands in the
+  // same place everywhere. In Arabic the axis is mirrored: the maximum sits at the left end.
+  const pct = isAr ? ((high - budget) / (high - low)) * 100 : ((budget - low) / (high - low)) * 100;
 
   const matches = useMemo(() => items.filter((u) => u.price <= budget), [items, budget]);
   const shown = matches.length ? matches[matches.length - 1] : null;
@@ -51,11 +54,18 @@ export default function Home() {
             <label className="ruler__label" htmlFor="budget">
               {h.rulerLabel}
             </label>
-            <output className="ruler__value" htmlFor="budget">
-              <Price value={budget} currency={t.common.currency} />
-            </output>
           </div>
           <div className="ruler__track">
+            <output
+              className="ruler__value"
+              htmlFor="budget"
+              style={{
+                left: pct + "%",
+                transform: pct < 12 ? "none" : pct > 88 ? "translateX(-100%)" : "translateX(-50%)",
+              }}
+            >
+              <Price value={budget} currency={t.common.currency} />
+            </output>
             <input
               id="budget"
               className="ruler__input"
@@ -63,8 +73,11 @@ export default function Home() {
               min={low}
               max={high}
               step={100000}
-              value={budget}
-              onChange={(e) => setBudget(Number(e.target.value))}
+              value={isAr ? low + high - budget : budget}
+              onChange={(e) =>
+                setBudget(isAr ? low + high - Number(e.target.value) : Number(e.target.value))
+              }
+              aria-valuetext={budget.toLocaleString("en-US") + " " + t.common.currency}
             />
           </div>
           <div className="ruler__scale">
