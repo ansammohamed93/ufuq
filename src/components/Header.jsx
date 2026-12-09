@@ -35,7 +35,11 @@ export default function Header() {
       <div className="container header__bar">
         <Link to="/" className="header__brand">
           <span className="header__mark" aria-hidden="true">
-            أ
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 11.2 12 5l8 6.2" />
+              <path d="M6.4 9.9V19h11.2V9.9" />
+              <path d="M10.2 19v-4.4h3.6V19" />
+            </svg>
           </span>
           <span className="header__name">
             <b>{t.common.brand}</b>
