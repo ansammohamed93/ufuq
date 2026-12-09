@@ -1,63 +1,74 @@
 import { useLang } from "../hooks/useLang.jsx";
-import { usePageTitle } from "../hooks/usePageTitle.js";
-import Reveal from "../components/Reveal.jsx";
-import Icon from "../components/Icons.jsx";
-import { asset } from "../lib/asset.js";
 import "../styles/pages.css";
 
 export default function About() {
   const { t } = useLang();
-  usePageTitle(t.about.title);
   const a = t.about;
+  const s = t.services;
+  const pr = t.process;
 
   return (
-    <section className="page">
-      <div className="container">
-        <header className="page__head">
-          <span className="eyebrow">{a.eyebrow}</span>
-          <h1>{a.title}</h1>
-        </header>
+    <div className="container page">
+      <div className="pagehead">
+        <p className="eyebrow">{a.eyebrow}</p>
+        <h1>{a.title}</h1>
+      </div>
 
-        <div className="about-split">
-          <figure className="about-split__media">
-            <img src={asset("/img/about.jpg")} alt={a.imageAlt} loading="lazy" />
-          </figure>
-          <div className="about-split__copy">
-            <p>{a.text}</p>
-            <div className="band__inner band__inner--plain">
-              {t.stats.map((s) => (
-                <div className="band__item" key={s.label}>
-                  <strong dir="ltr">{s.value}</strong>
-                  <span>{s.label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="feature-grid">
-          {a.features.map((f, i) => (
-            <Reveal key={f.title} delay={i * 50}>
-              <article className="feature">
-                <span className="feature__icon"><Icon name={f.icon} size={20} /></span>
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-
-        <h2 className="section__title">{t.process.title}</h2>
-        <ol className="steps">
-          {t.process.steps.map((s, i) => (
-            <li key={s.title} className="step">
-              <span className="step__num" dir="ltr">0{i + 1}</span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
+      <div className="about__grid">
+        <p className="about__text">{a.text}</p>
+        <ul className="features">
+          {a.features.map((f) => (
+            <li key={f.title}>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
-    </section>
+
+      <section className="section">
+        <div className="section__head">
+          <div>
+            <p className="eyebrow">{s.eyebrow}</p>
+            <h2 style={{ marginBlockStart: 8 }}>{s.title}</h2>
+          </div>
+          <p style={{ fontSize: "0.84rem", color: "var(--ink-soft)", maxWidth: "24rem" }}>{s.subtitle}</p>
+        </div>
+        <ul className="features" style={{ marginBlockStart: "clamp(18px, 2.6vw, 28px)" }}>
+          {s.items.map((item) => (
+            <li key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ul>
+        {s.note ? (
+          <p style={{ marginBlockStart: 14, fontSize: "0.8rem", color: "var(--ink-faint)" }}>{s.note}</p>
+        ) : null}
+      </section>
+
+      {pr && pr.steps ? (
+        <section className="section">
+          <div className="section__head">
+            <div>
+              <p className="eyebrow">{pr.eyebrow}</p>
+              <h2 style={{ marginBlockStart: 8 }}>{pr.title}</h2>
+            </div>
+            <p style={{ fontSize: "0.84rem", color: "var(--ink-soft)", maxWidth: "24rem" }}>{pr.subtitle}</p>
+          </div>
+          <ol className="steps">
+            {pr.steps.map((step, i) => (
+              <li key={typeof step === "string" ? step : step.title}>
+                <span className="steps__num">{i + 1}</span>
+                <div>
+                  <h3>{typeof step === "string" ? step : step.title}</h3>
+                  {typeof step === "string" ? null : <p>{step.text}</p>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
+    </div>
   );
 }
