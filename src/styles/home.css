@@ -1,44 +1,261 @@
+/* The hero is a stage. One villa stands in it, built as the page scrolls, with the
+   copy over the sky and the budget ruler docked at the bottom. The section is taller
+   than the screen so the build and the light have room; the stage holds still. */
+
 .hero {
-  padding-block: clamp(24px, 4vw, 52px) clamp(28px, 4vw, 56px);
+  position: relative;
+  height: 190svh;
+  background: var(--bg);
 }
 
-.hero__top {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(20px, 4vw, 56px);
-  align-items: end;
+.hero__sticky {
+  position: sticky;
+  inset-block-start: 0;
+  height: 100svh;
+  min-height: 540px;
+  overflow: hidden;
+}
+
+/* The poster is the unit's own photograph. It shows until the first frame is drawn,
+   and it stays as the whole hero when WebGL is not there. */
+
+.stage {
+  position: absolute;
+  inset: 0;
+}
+
+.stage__poster,
+.stage__poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stage__poster img {
+  object-fit: cover;
+  filter: saturate(0.92) blur(3px);
+  transform: scale(1.04);
+}
+
+.stage__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+}
+
+.stage__canvas.is-ready {
+  opacity: 1;
+}
+
+/* Labels sit on the object itself: the unit's name over the roof, its price on the
+   terrace. They move with the camera and fade when the point leaves the frame. */
+
+.stage__labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stage__chip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 16px;
+  background: linear-gradient(to bottom, var(--line), transparent);
+}
+
+.stage__chip {
+  position: absolute;
+  /* Physical top/left on purpose: the chip is placed in pixels by the scene. */
+  top: 0;
+  left: 0;
+  padding: 5px 11px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(16, 28, 24, 0.16);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+  will-change: transform;
+}
+
+.stage__chip--price {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--pine);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  border-color: var(--line);
+  box-shadow: 0 10px 26px rgba(16, 28, 24, 0.12);
+}
+
+.hero__copy {
+  position: absolute;
+  inset-block-start: calc(72px + clamp(10px, 2.4vh, 30px));
+  inset-inline: 0;
+  width: 100%;
+  transform: translate3d(var(--cam-x, 0px), 0, 0);
+  will-change: transform;
+  color: #16302a;
+}
+
+/* The words arrive with the model: each line comes up out of the line above it. */
+
+.hero__copy .eyebrow {
+  color: #7a5c34;
+}
+
+.hero__copy .eyebrow,
+.hero__title,
+.hero__text,
+.hero__actions {
+  animation: hero-in 0.85s var(--ease) both;
+}
+
+.hero__copy .eyebrow {
+  animation-delay: 0.05s;
 }
 
 .hero__title {
-  margin-block-start: 14px;
-  font-size: clamp(2.1rem, 4.6vw, 3.5rem);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  animation-delay: 0.12s;
+}
+
+.hero__title em {
+  animation: hero-in 0.85s var(--ease) both;
+  animation-delay: 0.24s;
+}
+
+.hero__text {
+  animation-delay: 0.36s;
+}
+
+.hero__actions {
+  animation-delay: 0.46s;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__copy .eyebrow,
+  .hero__title,
+  .hero__title em,
+  .hero__text,
+  .hero__actions {
+    animation: none;
+  }
+}
+
+.hero__copy::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -18vh;
+  inset-block-end: -14vh;
+  inset-inline-start: -30vw;
+  inset-inline-end: -30vw;
+  z-index: -1;
+  background: radial-gradient(
+    52% 66% at var(--copy-at, 24%) 44%,
+    rgba(250, 244, 232, 0.62) 0%,
+    rgba(250, 244, 232, 0.32) 46%,
+    rgba(250, 244, 232, 0) 74%
+  );
+  pointer-events: none;
+}
+
+[dir="rtl"] .hero__copy::before {
+  --copy-at: 76%;
+}
+
+.hero__title {
+  max-width: 15ch;
+  text-wrap: balance;
+  margin-block-start: 6px;
+  font-size: clamp(2.4rem, 6.6vw, 5.6rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 22px rgba(255, 250, 240, 0.6);
 }
 
 .hero__title em {
   display: block;
   font-style: normal;
-  color: var(--pine);
-}
-
-[data-theme="dark"] .hero__title em {
-  color: var(--accent);
+  color: #8c5a1a;
 }
 
 .hero__text {
+  max-width: 34ch;
+  margin-block-start: clamp(10px, 1.6vw, 18px);
   font-size: 0.94rem;
-  line-height: 1.9;
-  color: var(--ink-soft);
+  line-height: 1.85;
+  color: rgba(22, 42, 36, 0.92);
+  text-shadow: 0 1px 16px rgba(255, 250, 240, 0.55);
 }
 
-/* The budget ruler: the one thing you touch on the first screen. */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-block-start: clamp(14px, 2vw, 22px);
+}
+
+.hero__copy .link {
+  color: var(--pine);
+  border-color: color-mix(in srgb, var(--pine) 32%, transparent);
+}
+
+.hero__copy .btn--solid {
+  background: #f0c795;
+  color: #10201a;
+}
+
+/* The dock: the one thing you touch on the first screen, over a glass panel so the
+   scene can run behind it. */
+
+.hero__dock {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  padding-block: clamp(12px, 1.6vw, 18px) clamp(14px, 1.8vw, 20px);
+  background: color-mix(in srgb, #08120e 78%, transparent);
+  border-block-start: 1px solid rgba(245, 240, 228, 0.14);
+  color: #f5f0e4;
+  backdrop-filter: blur(16px) saturate(1.08);
+  -webkit-backdrop-filter: blur(16px) saturate(1.08);
+}
+
+.hero__dock-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  gap: clamp(18px, 3vw, 46px);
+  align-items: center;
+}
 
 .ruler {
-  margin-block-start: clamp(26px, 4vw, 44px);
-  padding-block-start: clamp(18px, 2.6vw, 26px);
-  border-block-start: 1px solid var(--line);
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .ruler__head {
@@ -53,24 +270,24 @@
   font-size: 0.76rem;
   font-weight: 500;
   letter-spacing: 0.02em;
-  color: var(--ink-soft);
+  color: rgba(245, 240, 228, 0.72);
 }
 
 .ruler__value {
   position: absolute;
   bottom: calc(100% - 4px);
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+  font-size: clamp(1rem, 1.9vw, 1.3rem);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  color: var(--ink);
+  color: #f5f0e4;
 }
 
 .ruler__track {
   position: relative;
-  margin-block: 30px 10px;
-  padding-block: 10px;
+  margin-block: 26px 8px;
+  padding-block: 8px;
 }
 
 .ruler__input {
@@ -81,7 +298,7 @@
   width: 100%;
   height: 2px;
   margin: 0;
-  background: var(--line);
+  background: rgba(245, 240, 228, 0.28);
   border-radius: 2px;
   outline-offset: 8px;
 }
@@ -91,10 +308,10 @@
   appearance: none;
   width: 22px;
   height: 22px;
-  background: var(--pine);
-  border: 3px solid var(--bg);
+  background: #f0c795;
+  border: 3px solid #0b1712;
   border-radius: 50%;
-  box-shadow: 0 0 0 1px var(--pine);
+  box-shadow: 0 0 0 1px #f0c795;
   cursor: grab;
 }
 
@@ -112,31 +329,29 @@
   display: flex;
   justify-content: space-between;
   font-size: 0.7rem;
-  color: var(--ink-faint);
+  color: rgba(245, 240, 228, 0.5);
 }
 
 .ruler__count {
-  margin-block-start: 10px;
-  font-size: 0.78rem;
-  color: var(--ink-soft);
+  margin-block-start: 6px;
+  font-size: 0.76rem;
+  color: rgba(245, 240, 228, 0.66);
 }
 
-/* The heavy listing line under the ruler */
+/* The matched unit, read off the same ruler. */
 
-.unit {
+.dockunit {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: clamp(18px, 3vw, 36px);
-  margin-block-start: clamp(18px, 2.6vw, 28px);
-  padding-block-start: clamp(18px, 2.6vw, 28px);
-  border-block-start: 1px solid var(--line);
-  animation: unit-in 0.45s var(--ease) both;
+  gap: 2px;
+  padding-inline-start: clamp(16px, 2.4vw, 34px);
+  border-inline-start: 1px solid rgba(245, 240, 228, 0.16);
+  animation: unit-in 0.4s var(--ease) both;
 }
 
 @keyframes unit-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
@@ -144,118 +359,114 @@
   }
 }
 
-.unit__figure {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--sand-deep);
+.dockunit__eyebrow {
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: #e0b98a;
 }
 
-.unit__figure img {
-  width: 100%;
-  height: 100%;
-  min-height: 220px;
-  object-fit: cover;
-}
-
-.unit__badge {
-  position: absolute;
-  inset-block-start: 12px;
-  inset-inline-start: 12px;
-  padding: 4px 10px;
-  font-size: 0.68rem;
-  color: var(--on-pine);
-  background: var(--pine);
-  border-radius: var(--radius);
-}
-
-.unit__body {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.unit__title {
-  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+.dockunit__title {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
   font-weight: 600;
   line-height: 1.35;
 }
 
-.unit__where {
-  margin-block-start: 4px;
-  font-size: 0.78rem;
-  color: var(--accent);
+.dockunit__meta {
+  font-size: 0.76rem;
+  color: rgba(245, 240, 228, 0.66);
 }
 
-.unit__price {
-  margin-block-start: 12px;
+.dockunit__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-block-start: 6px;
+}
+
+.dockunit__price {
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  font-size: clamp(1rem, 1.6vw, 1.24rem);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #f5f0e4;
 }
 
-.unit__specs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-block: 16px 0;
-  padding-block: 14px;
-  border-block: 1px solid var(--line);
+.hero__dock .btn--solid {
+  background: #f0c795;
+  color: #10201a;
 }
 
-.unit__spec {
-  display: grid;
-  gap: 2px;
+.dockunit__empty {
+  padding-inline-start: clamp(16px, 2.4vw, 34px);
+  font-size: 0.86rem;
+  color: rgba(245, 240, 228, 0.66);
+  border-inline-start: 1px solid rgba(245, 240, 228, 0.16);
 }
 
-.unit__spec span {
-  font-size: 0.68rem;
-  color: var(--ink-faint);
-}
+@media (max-width: 900px) {
+  .hero {
+    height: 176svh;
+  }
 
-.unit__spec b {
-  font-size: 0.92rem;
-  font-weight: 500;
-}
+  .hero__title {
+    max-width: 18ch;
+  }
 
-.unit__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-block-start: 16px;
-}
-
-.unit__empty {
-  margin-block-start: 18px;
-  padding-block: 26px;
-  font-size: 0.9rem;
-  color: var(--ink-soft);
-  border-block-start: 1px solid var(--line);
-}
-
-@media (max-width: 860px) {
-  .hero__top {
+  .hero__dock-in {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 10px;
   }
 
-  .unit {
-    grid-template-columns: minmax(0, 1fr);
+  .dockunit {
+    padding-inline-start: 0;
+    border-inline-start: 0;
   }
 
-  .unit__figure img {
-    min-height: 200px;
-    max-height: 260px;
+  .dockunit__foot {
+    margin-block-start: 2px;
   }
 }
 
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-  margin-block-start: 18px;
+@media (max-width: 600px) {
+  .hero__copy {
+    inset-block-start: calc(72px + 14px);
+  }
+
+  .hero__title {
+    max-width: 20ch;
+    font-size: clamp(1.62rem, 7.6vw, 2rem);
+  }
+
+  .hero__text {
+    max-width: none;
+    font-size: 0.82rem;
+    line-height: 1.7;
+  }
+
+  .hero__actions {
+    gap: 12px;
+    margin-block-start: 12px;
+  }
+
+  .ruler__scale {
+    display: none;
+  }
+
+  .ruler__track {
+    margin-block: 22px 6px;
+  }
+
+  .dockunit__eyebrow {
+    display: none;
+  }
+
+  .stage__chip {
+    font-size: 0.66rem;
+    padding: 4px 9px;
+  }
 }
 
 .price {
@@ -372,5 +583,115 @@
 
   .books__spec {
     grid-column: 1 / -1;
+  }
+}
+
+/* The price chip is set in the corner of the frame, not projected: on the object it
+   kept landing on the headline. Physical top/bottom, logical inline side. */
+.stage__chip--price {
+  top: auto;
+  left: auto;
+  bottom: 21%;
+  inset-inline-start: 5%;
+  width: max-content;
+}
+
+@media (max-width: 720px) {
+  .stage__chip--price {
+    bottom: 33%;
+    inset-inline-start: 4%;
+  }
+}
+
+/* Dark theme: the hero scene turns to a night drawing, so the words on it turn light.
+   Nothing here is shared with the light theme's ink; the palette entry for the scene
+   lives in src/sites/ufuq.js. */
+
+[data-theme="dark"] .hero__copy {
+  color: #ece7d9;
+}
+
+[data-theme="dark"] .hero__copy .eyebrow {
+  color: #d9b184;
+}
+
+[data-theme="dark"] .hero__copy::before {
+  background: radial-gradient(
+    52% 66% at var(--copy-at, 24%) 44%,
+    rgba(4, 14, 11, 0.66) 0%,
+    rgba(4, 14, 11, 0.34) 46%,
+    rgba(4, 14, 11, 0) 74%
+  );
+}
+
+[data-theme="dark"] .hero__title {
+  text-shadow: 0 1px 34px rgba(3, 10, 8, 0.8);
+}
+
+[data-theme="dark"] .hero__title em {
+  color: #e8a94e;
+}
+
+[data-theme="dark"] .hero__text {
+  color: rgba(236, 231, 217, 0.86);
+  text-shadow: 0 1px 18px rgba(3, 10, 8, 0.7);
+}
+
+[data-theme="dark"] .hero__copy .link {
+  color: #ece7d9;
+  border-color: rgba(236, 231, 217, 0.34);
+}
+
+[data-theme="dark"] .stage__chip {
+  color: #ece7d9;
+  background: rgba(8, 18, 15, 0.72);
+  border-color: rgba(236, 231, 217, 0.18);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .stage__chip--price {
+  color: #f0c795;
+}
+
+/* English gets its own type zone rather than a mirrored Arabic one: the copy is
+   wider, so it takes a column on the left and the model keeps the right half.
+   The headline steps down a size and the paragraph stops short of the model. */
+
+[dir="ltr"] .hero__copy {
+  max-width: min(620px, 44vw);
+  /* .container centres itself; the English copy belongs against the gutter. */
+  margin-inline: 0;
+}
+
+[dir="ltr"] .hero__title {
+  max-width: 100%;
+  font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+}
+
+[dir="ltr"] .hero__text {
+  max-width: 44ch;
+}
+
+@media (max-width: 900px) {
+  [dir="ltr"] .hero__copy {
+    max-width: none;
+  }
+}
+
+/* English on a phone: the same stack as the Arabic one, but the copy is longer, so
+   the type steps down and the gaps tighten to keep it clear of the model. */
+
+@media (max-width: 600px) {
+  [dir="ltr"] .hero__title {
+    font-size: clamp(1.45rem, 6.4vw, 1.75rem);
+  }
+
+  [dir="ltr"] .hero__text {
+    font-size: 0.76rem;
+    line-height: 1.6;
+  }
+
+  [dir="ltr"] .hero__actions {
+    margin-block-start: 8px;
   }
 }
