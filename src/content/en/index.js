@@ -25,7 +25,7 @@ export const content = {
     "contact": "Contact"
   },
   "hero": {
-    "badge": "Licensed brokerage · Alexandria",
+    "badge": "A brokerage in Alexandria",
     "title": "A home that fits you,",
     "titleAccent": "from the first viewing",
     "text": "We list homes in Alexandria and on the North Coast, each one visited by our team and priced against the market. From picking the district to signing the contract, we stay with you.",
