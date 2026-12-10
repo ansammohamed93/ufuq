@@ -334,11 +334,108 @@
   }
 }
 
+/* Property rows: the list on /properties and "More homes" on a detail page */
+.prow {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr) auto auto 1.1rem;
+  align-items: baseline;
+  gap: clamp(10px, 1.8vw, 28px);
+  padding-block: 15px;
+  border-block-start: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.prow:last-of-type {
+  border-block-end: 1px solid var(--line);
+}
+
+.prow__idx {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.prow__name {
+  font-family: var(--font-display);
+  font-size: clamp(0.98rem, 1.4vw, 1.1rem);
+  font-weight: 600;
+  line-height: 1.45;
+  transition: color 0.25s var(--ease);
+}
+
 .prow__name small {
   display: block;
-  margin-block-start: 2px;
+  margin-block-start: 3px;
+  font-family: var(--font-body);
   font-size: 0.74rem;
+  font-weight: 400;
   color: var(--ink-faint);
+}
+
+.prow__meta {
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.prow__meta--dur {
+  min-width: 5.2rem;
+}
+
+.prow__go {
+  justify-self: end;
+  color: var(--ink-faint);
+  transition: transform 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.prow:hover .prow__name,
+.prow:focus-visible .prow__name {
+  color: var(--accent);
+}
+
+.prow:hover .prow__go {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+
+[dir="rtl"] .prow:hover .prow__go {
+  transform: translateX(-4px);
+}
+
+@media (max-width: 640px) {
+  .prow {
+    grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      "idx name go"
+      "idx dur price";
+    row-gap: 5px;
+    padding-block: 13px;
+  }
+
+  .prow__idx {
+    grid-area: idx;
+  }
+
+  .prow__name {
+    grid-area: name;
+  }
+
+  .prow__meta--dur {
+    grid-area: dur;
+  }
+
+  .prow__meta:not(.prow__meta--dur) {
+    grid-area: price;
+    justify-self: end;
+  }
+
+  .prow__go {
+    grid-area: go;
+    align-self: start;
+  }
 }
 
 .pdetail__figure {

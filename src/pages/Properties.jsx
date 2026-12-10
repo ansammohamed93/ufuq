@@ -4,7 +4,7 @@ import Price from "../components/Price.jsx";
 import "../styles/pages.css";
 
 export default function Properties() {
-  const { t } = useLang();
+  const { t, isAr } = useLang();
   const p = t.properties;
 
   return (
@@ -32,7 +32,7 @@ export default function Properties() {
               <Price value={u.price} currency={t.common.currency} />
             </span>
             <span className="prow__go" aria-hidden="true">
-              ←
+              {isAr ? "←" : "→"}
             </span>
           </Link>
         ))}

@@ -7,7 +7,7 @@ import "../styles/pages.css";
 
 export default function Property() {
   const { id } = useParams();
-  const { t, setPageTitle } = useLang();
+  const { t, setPageTitle, isAr } = useLang();
   const p = t.properties;
   const unit = p.items.find((u) => u.id === id);
 
@@ -111,7 +111,7 @@ export default function Property() {
               <Price value={u.price} currency={t.common.currency} />
             </span>
             <span className="prow__go" aria-hidden="true">
-              ←
+              {isAr ? "←" : "→"}
             </span>
           </Link>
         ))}
