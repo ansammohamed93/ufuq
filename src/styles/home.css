@@ -270,3 +270,107 @@
   font-weight: 400;
   color: var(--ink-soft);
 }
+
+/* The books: a ruled run of homes, not a row of cards. */
+.books {
+  padding-block: clamp(38px, 6vw, 84px);
+  border-block-start: 1px solid var(--line);
+}
+
+.books__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+
+.books__title {
+  margin-block-start: 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.books__list {
+  margin: clamp(16px, 2.6vw, 26px) 0 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--line);
+}
+
+.books__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.8fr) auto;
+  gap: 8px 20px;
+  align-items: baseline;
+  padding-block: clamp(13px, 1.8vw, 19px);
+  padding-inline: 0;
+  border-block-end: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease), padding-inline 0.2s var(--ease);
+}
+
+.books__row:hover {
+  padding-inline: 10px;
+  background: var(--paper);
+}
+
+.books__name {
+  font-family: var(--font-display);
+  font-size: clamp(0.98rem, 1.5vw, 1.14rem);
+  line-height: 1.5;
+}
+
+.books__spec {
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.books__price {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* One photograph, full bleed, with the line the site already uses. */
+.band {
+  position: relative;
+}
+
+.band__img {
+  display: block;
+  width: 100%;
+  height: clamp(290px, 36vw, 500px);
+  object-fit: cover;
+}
+
+.band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 32, 29, 0.86), rgba(20, 32, 29, 0.3));
+}
+
+.band__line {
+  position: absolute;
+  inset-block-end: clamp(24px, 4vw, 54px);
+  inset-inline: var(--gutter);
+  z-index: 1;
+  max-width: 30rem;
+  color: var(--on-pine);
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.1vw, 1.5rem);
+  line-height: 1.65;
+}
+
+@media (max-width: 600px) {
+  .books__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .books__spec {
+    grid-column: 1 / -1;
+  }
+}

@@ -26,6 +26,7 @@ export default function Home() {
   const shown = matches.length ? matches[matches.length - 1] : null;
 
   return (
+    <>
     <section className="hero">
       <div className="container">
         <div className="hero__top">
@@ -147,5 +148,40 @@ export default function Home() {
         )}
       </div>
     </section>
+
+    <section className="books">
+      <div className="container">
+        <div className="books__head">
+          <div>
+            <p className="eyebrow">{p.eyebrow}</p>
+            <h2 className="books__title">{p.title}</h2>
+          </div>
+          <Link className="link" to="/properties">
+            {p.all}
+          </Link>
+        </div>
+        <ul className="books__list">
+          {items.slice(0, 4).map((u) => (
+            <li key={u.id}>
+              <Link className="books__row" to={"/properties/" + u.id}>
+                <span className="books__name">{u.title}</span>
+                <span className="books__spec">
+                  {u.area} {p.areaUnit} · {u.beds} {p.bedsUnit}
+                </span>
+                <span className="books__price">
+                  <Price value={u.price} currency={t.common.currency} />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section className="band">
+      <img className="band__img" src={import.meta.env.BASE_URL + items[1].img} alt="" aria-hidden="true" />
+      <p className="band__line">{p.note}</p>
+    </section>
+    </>
   );
 }
