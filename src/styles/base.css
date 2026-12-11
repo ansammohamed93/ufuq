@@ -205,3 +205,12 @@ ol, ul { padding: 0; list-style: none; }
   .parallax { transform: none; }
   .ph img { transition: none; }
 }
+
+/* Arabic does not take letter-spacing: it pulls the joins apart and the word
+   stops reading as a word. Same for uppercase, which Arabic has no case for. */
+html[dir="rtl"] :is(.eyebrow, .hero__kicker, .hero__cue, .marquee__item, .footer__title,
+  .footer__suffix, .ucard__type, .spot__facts dt, .det__label, .pano__cap,
+  .budget__hint, .header__name small, .type__count, .avail__cols span) {
+  letter-spacing: 0;
+  text-transform: none;
+}
