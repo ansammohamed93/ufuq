@@ -150,15 +150,9 @@
   transform: translateX(-50%);
   display: grid;
   justify-items: center;
-  gap: 8px;
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.88);
   opacity: calc(1 - var(--p, 0) * 2.6);
 }
-.hero__cue i { width: 1px; height: 32px; background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), transparent); animation: cueDrop 1.9s infinite var(--ease); }
+.hero__cue i { width: 2px; height: 46px; border-radius: 2px; background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.15)); animation: cueDrop 1.9s infinite var(--ease); }
 @keyframes cueDrop {
   0% { transform: scaleY(0.2); transform-origin: top; opacity: 0.2; }
   60% { transform: scaleY(1); opacity: 1; }
