@@ -3,10 +3,11 @@ import Photo from "../components/Photo.jsx";
 import Reveal from "../components/Reveal.jsx";
 import { useUnits } from "../hooks/useUnits.js";
 import { useLang } from "../hooks/useLang.jsx";
+import { homes } from "../lib/format.js";
 
 export default function Types() {
   const { units } = useUnits();
-  const { t } = useLang();
+  const { t, isAr } = useLang();
 
   return (
     <section className="section">
@@ -26,7 +27,7 @@ export default function Types() {
                   <Photo name={item.img} />
                   <span className="type__row">
                     <span className="type__name">{item.name}</span>
-                    <span className="type__count">{count} {t.areas.unit}</span>
+                    <span className="type__count">{homes(count, isAr)}</span>
                   </span>
                   <span className="type__text">{item.text}</span>
                 </Link>
