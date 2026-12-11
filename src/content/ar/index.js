@@ -43,15 +43,15 @@ export const content = {
     nearest: "الأقرب لميزانيتك",
     cta: "شوفها",
   },
-  spot: { eyebrow: "الوحدة الأسبوع", facts: { area: "المساحة", beds: "غرف", baths: "حمام", floor: "الدور" }, cta: "شوف الوحدة" },
+  spot: { eyebrow: "وحدة الأسبوع", facts: { area: "المساحة", beds: "غرف", baths: "حمام", floor: "الدور" }, cta: "شوف الوحدة" },
   areas: {
     eyebrow: "الأنواع",
     title: "بنقسمها كده",
     unit: "وحدات",
     items: [
-      { key: "flats", name: "شقق", text: "من غرفة واحدة لدور كامل، جوّه المدينة وعلى البحر.", img: "a-city.jpg" },
-      { key: "villas", name: "فيلات", text: "دورين ومسبح وحديقة، والسور على الشارع.", img: "a-coast.jpg" },
-      { key: "chalets", name: "شاليهات", text: "بيوت الصيف على الساحل، مفتوحة على المية.", img: "a-palms.jpg" },
+      { key: "flat", name: "شقق", text: "من غرفة واحدة لدور كامل، جوّه المدينة وعلى البحر.", img: "a-city.jpg" },
+      { key: "villa", name: "فيلات", text: "دورين ومسبح وحديقة، والسور على الشارع.", img: "a-coast.jpg" },
+      { key: "chalet", name: "شاليهات", text: "بيوت الصيف على الساحل، مفتوحة على المية.", img: "a-palms.jpg" },
     ],
   },
   details: {

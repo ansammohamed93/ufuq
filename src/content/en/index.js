@@ -30,13 +30,13 @@ export const content = {
   },
   rail: {
     eyebrow: "Available now",
-    title: "Seven homes, every one we walked",
+    title: "Seven homes, every one we walked ourselves",
     all: "All homes",
   },
   budget: {
     eyebrow: "Budget",
-    title: "Drag the ceiling and see what fits",
-    hint: "Ceiling",
+    title: "Drag the budget and see what fits",
+    hint: "Budget",
     matches: "homes in range",
     matchOne: "home in range",
     none: "Nothing in this range",
@@ -49,9 +49,9 @@ export const content = {
     title: "Three kinds",
     unit: "homes",
     items: [
-      { key: "flats", name: "Apartments", text: "From one room to a whole floor, in town and on the water.", img: "a-city.jpg" },
-      { key: "villas", name: "Villas", text: "Two floors, a pool, a garden, and a wall on the street.", img: "a-coast.jpg" },
-      { key: "chalets", name: "Chalets", text: "Summer houses on the coast, open to the water.", img: "a-palms.jpg" },
+      { key: "flat", name: "Apartments", text: "From one room to a whole floor, in town and on the water.", img: "a-city.jpg" },
+      { key: "villa", name: "Villas", text: "Two floors, a pool, a garden, and a wall on the street.", img: "a-coast.jpg" },
+      { key: "chalet", name: "Chalets", text: "Summer houses on the coast, open to the water.", img: "a-palms.jpg" },
     ],
   },
   details: {
