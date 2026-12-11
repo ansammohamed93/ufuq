@@ -129,6 +129,6 @@ export const content = {
     },
     contact: { title: "Contact", lead: "Call, message on WhatsApp, or drop by.", map: "Open the map" },
   },
-  footer: { about: "Residential property in Alexandria and the North Coast.", rights: "All rights reserved.", credit: "Design and build: Ansam Mohamed" },
+  footer: { about: "Residential property in Alexandria and the North Coast.", rights: "All rights reserved." },
   demo: "Demo project — names and prices are for show.",
 };

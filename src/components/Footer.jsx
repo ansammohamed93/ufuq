@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { site } from "../content/site.js";
 import { useLang } from "../hooks/useLang.jsx";
 import Contacts from "./Contacts.jsx";
 import DemoNotice from "./DemoNotice.jsx";
@@ -39,7 +40,6 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <span>© {new Date().getFullYear()} {t.common.brand}. {t.footer.rights}</span>
-          <span>{t.footer.credit}</span>
         </div>
       </div>
       <DemoNotice />
