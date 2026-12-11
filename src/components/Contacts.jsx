@@ -21,11 +21,6 @@ export default function Contacts({ className = "" }) {
           <path d="m3.8 6.6 8.2 6 8.2-6" />
         </svg>
       </a>
-      <a className="contacts__btn" href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-          <path d="M6.9 8.6H3.8V20h3.1V8.6ZM5.3 3.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM20.2 13.4c0-3-1.6-4.9-4-4.9-1.5 0-2.4.8-2.8 1.5V8.6H10V20h3.2v-6.1c0-1.4.6-2.2 1.8-2.2 1.1 0 1.7.7 1.7 2.2V20h3.5v-6.6Z" />
-        </svg>
-      </a>
     </div>
   );
 }

@@ -1,10 +1,10 @@
 export const site = {
   name: "Ansam Mohamed",
-  phone: "+20 115 398 2442",
-  phoneHref: "tel:+201153982442",
-  whatsapp: "https://wa.me/201153982442",
-  email: "ansammohamed93@gmail.com",
-  linkedin: "https://www.linkedin.com/in/ansam-mohamed-a21656308",
+  /* Demo contact details. A buyer edits this one object and the whole site follows. */
+  phone: "+20 100 000 0000",
+  phoneHref: "tel:+201000000000",
+  whatsapp: "https://wa.me/201000000000",
+  email: "hello@example.com",
   address: "الإسكندرية، مصر",
   mapQuery: "Alexandria, Egypt",
 };
