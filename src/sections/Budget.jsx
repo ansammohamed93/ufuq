@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Photo from "../components/Photo.jsx";
 import { useUnits } from "../hooks/useUnits.js";
 import { useLang } from "../hooks/useLang.jsx";
-import { price } from "../lib/format.js";
+import { price, beds } from "../lib/format.js";
 
 const MIN = 2000000;
 const MAX = 13000000;
@@ -11,7 +11,7 @@ const STEP = 250000;
 
 export default function Budget() {
   const { units } = useUnits();
-  const { t } = useLang();
+  const { t, isAr } = useLang();
   const [ceiling, setCeiling] = useState(8000000);
 
   const inRange = useMemo(() => units.filter((u) => u.price <= ceiling), [units, ceiling]);
@@ -51,7 +51,7 @@ export default function Budget() {
             <span>
               <span className="budget__pickname">{t.units[pick.id].name}</span>
               <span className="budget__pickmeta">
-                {pick.area} م² · {pick.beds} {t.spot.facts.beds} · {price(pick.price, t.common.currency)}
+                {pick.area} م² · {beds(pick.beds, isAr)} · {price(pick.price, t.common.currency)}
               </span>
             </span>
           </Link>

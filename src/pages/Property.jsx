@@ -7,14 +7,14 @@ import { useUnits } from "../hooks/useUnits.js";
 import { useLang } from "../hooks/useLang.jsx";
 import { usePageTitle } from "../hooks/usePageTitle.js";
 import { img } from "../lib/asset.js";
-import { price } from "../lib/format.js";
+import { price, beds } from "../lib/format.js";
 import { site } from "../content/site.js";
 import "../styles/pages.css";
 
 export default function Property() {
   const { id } = useParams();
   const { units } = useUnits();
-  const { t } = useLang();
+  const { t, isAr } = useLang();
   const unit = units.find((u) => u.id === id);
   usePageTitle(unit ? t.units[unit.id].name : t.pages.properties.title);
 
@@ -46,7 +46,7 @@ export default function Property() {
           <p className="lead">{copy.text}</p>
           <dl className="unit-facts" style={{ marginBlockStart: 30 }}>
             <div><dt>{t.spot.facts.area}</dt><dd>{unit.area} م²</dd></div>
-            <div><dt>{t.spot.facts.beds}</dt><dd>{unit.beds}</dd></div>
+            <div><dt>{t.spot.facts.beds}</dt><dd>{beds(unit.beds, isAr)}</dd></div>
             <div><dt>{t.spot.facts.baths}</dt><dd>{unit.baths}</dd></div>
             <div><dt>{t.spot.facts.floor}</dt><dd>{unit.floor || "—"}</dd></div>
             <div><dt>{t.pages.property.status}</dt><dd>{t.avail.status[unit.status]}</dd></div>

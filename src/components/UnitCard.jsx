@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import Photo from "./Photo.jsx";
 import { useLang } from "../hooks/useLang.jsx";
-import { price } from "../lib/format.js";
+import { price, beds } from "../lib/format.js";
 
 export default function UnitCard({ unit }) {
-  const { t } = useLang();
+  const { t, isAr } = useLang();
   const copy = t.units[unit.id];
   return (
     <Link className="ucard" to={`/properties/${unit.id}`}>
@@ -13,7 +13,7 @@ export default function UnitCard({ unit }) {
       <span className="ucard__name">{copy.name}</span>
       <span className="ucard__row">
         <span className="ucard__meta">
-          {unit.area} م² · {unit.beds} {t.spot.facts.beds}
+          {unit.area} م² · {beds(unit.beds, isAr)}
         </span>
         <span className="ucard__price">{price(unit.price, t.common.currency)}</span>
       </span>

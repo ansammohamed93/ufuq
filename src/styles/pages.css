@@ -1,5 +1,5 @@
 .page-head { padding-block: calc(var(--header-h) + clamp(30px, 6vw, 64px)) clamp(26px, 4vw, 46px); display: grid; gap: 16px; }
-.page-head__title { font-family: var(--font-display); font-size: clamp(2.2rem, 5.4vw, 4rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.015em; }
+.page-head__title { font-family: var(--font-display); font-size: clamp(2rem, 4.6vw, 3.2rem); font-weight: 600; line-height: 1.25; letter-spacing: 0; }
 
 .filters { display: flex; flex-wrap: wrap; gap: 8px; padding-block-end: 26px; border-block-end: 1px solid var(--line); }
 .chip {
@@ -21,14 +21,14 @@
 .unit-hero img { width: 100%; height: 100%; object-fit: cover; }
 .unit-hero__veil { position: absolute; inset: 0; background: linear-gradient(to top, rgba(6, 26, 21, 0.82), rgba(6, 26, 21, 0.1) 60%); }
 .unit-hero__copy { position: absolute; inset-inline: var(--gutter); inset-block-end: clamp(24px, 5vh, 48px); color: #fff; width: min(100% - var(--gutter) * 2, var(--container)); margin-inline: auto; display: grid; gap: 8px; }
-.unit-hero__title { font-family: var(--font-display); font-size: clamp(2rem, 4.6vw, 3.6rem); font-weight: 600; line-height: 1.02; }
+.unit-hero__title { font-family: var(--font-display); font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 600; line-height: 1.22; }
 .unit-hero__meta { font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.75); }
 
 .unit-body { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: clamp(26px, 5vw, 70px); padding-block: clamp(34px, 6vw, 72px); align-items: start; }
 .unit-facts { display: grid; gap: 0; border-block-start: 1px solid var(--line); }
 .unit-facts div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 14px; border-block-end: 1px solid var(--line); }
 .unit-facts dt { font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
-.unit-facts dd { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; }
+.unit-facts dd { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; }
 .unit-side { display: grid; gap: 16px; padding: 24px; background: var(--bg-2); border-radius: var(--radius); position: sticky; inset-block-start: calc(var(--header-h) + 20px); }
 .unit-side__price { font-family: var(--font-display); font-size: 1.9rem; font-weight: 600; color: var(--accent); }
 .unit-side__status { font-size: 0.8rem; color: var(--muted); }
