@@ -25,9 +25,11 @@ export default function Hero() {
       <div className="hero__copy">
         <div className="hero__inner">
           <div className="hero__head">
-            <span className="hero__frame" aria-hidden="true"><i /><i /><i /><i /></span>
             <p className="hero__kicker">{h.kicker}</p>
-            <h1 className="hero__title"><span>{h.title}</span></h1>
+            <div className="hero__titleWrap">
+              <span className="hero__frame" aria-hidden="true"><i /><i /><i /><i /></span>
+              <h1 className="hero__title"><span>{h.title}</span></h1>
+            </div>
           </div>
           <p className="hero__line">{h.line}</p>
           <div className="hero__actions">

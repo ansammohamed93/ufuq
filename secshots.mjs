@@ -5,7 +5,7 @@ const p = await b.newPage();
 await p.setViewport({ width: w, height: h });
 p.on("pageerror", (e) => console.log("ERR", String(e).slice(0, 200)));
 await p.evaluateOnNewDocument((l, t) => { localStorage.setItem("ufuq:lang", l); localStorage.setItem("ufuq:theme", t); }, lang, theme);
-await p.goto("http://localhost:4173/ufuq/", { waitUntil: "networkidle2" });
+await p.goto(process.env.URL || "http://localhost:4177/ufuq/", { waitUntil: "networkidle2" });
 await p.evaluate(() => document.fonts.ready);
 const sections = await p.evaluate(() => {
   const nodes = [...document.querySelectorAll("main section, main > div > section, .viewing")];

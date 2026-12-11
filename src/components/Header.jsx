@@ -72,7 +72,9 @@ export default function Header() {
             {t.common.book}
           </Link>
           <button type="button" className="header__burger" aria-expanded={open} aria-controls="header-panel" aria-label={t.common.menu} onClick={() => setOpen((v) => !v)}>
-            <span />
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+              <path d="M4 8h16M4 12h16M4 16h16" />
+            </svg>
           </button>
         </div>
       </div>
