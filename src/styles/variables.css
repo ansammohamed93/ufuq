@@ -1,42 +1,44 @@
+/* The whole site reads from these. One green world, chalk ground, brass for numbers. */
 :root {
-  --pine: #1e3a34;
-  --pine-soft: #2f544b;
-  --sand: #efe9df;
-  --sand-deep: #e3dacb;
-  --ochre: #8c6a3f;
+  color-scheme: light;
 
-  --bg: var(--sand);
-  --paper: #f7f2e9;
-  --ink: #1c2a26;
-  --ink-soft: #56635d;
-  --ink-faint: #8a938c;
-  --line: rgba(30, 58, 52, 0.16);
-  --accent: var(--ochre);
-  --on-pine: #f7f2e9;
+  --font-body: "IBM Plex Sans Arabic", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Reem Kufi", "IBM Plex Sans Arabic", system-ui, sans-serif;
 
-  --font-display: "Readex Pro", "Tajawal", system-ui, sans-serif;
-  --font-body: "Tajawal", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bg: #eef4ef;
+  --bg-2: #e2ece5;
+  --surface: #ffffff;
+  --ink: #0b241d;
+  --muted: #4c6b5f;
+  --line: rgba(11, 36, 29, 0.14);
+  --accent: #15654f;
+  --accent-deep: #0d4a3a;
+  --accent-2: #a8842e;
+  --on-accent: #f2f8f4;
+  --tint: rgba(21, 101, 79, 0.16);
+  --shadow: 0 34px 70px -52px rgba(11, 36, 29, 0.7);
 
-  --gutter: clamp(20px, 5vw, 64px);
+  --gutter: clamp(18px, 4vw, 56px);
+  --container: 1240px;
+  --header-h: 74px;
   --radius: 3px;
-  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 14px;
-  --space-4: 22px;
-  --space-5: 34px;
-  --space-6: 52px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-theme="dark"] {
-  --bg: #14201d;
-  --paper: #1b2a26;
-  --ink: #f0ece2;
-  --ink-soft: #b9c3bc;
-  --ink-faint: #85938c;
-  --line: rgba(240, 236, 226, 0.18);
-  --accent: #c9a06a;
-  --pine: #2f544b;
-  --pine-soft: #3d6a5f;
-  --on-pine: #f0ece2;
+  color-scheme: dark;
+
+  --bg: #07130f;
+  --bg-2: #0b1c16;
+  --surface: #0e211a;
+  --ink: #e7f1ea;
+  --muted: #9cb3a7;
+  --line: rgba(231, 241, 234, 0.16);
+  --accent: #46b992;
+  --accent-deep: #2f8f70;
+  --accent-2: #d6b46c;
+  --on-accent: #04120e;
+  --tint: rgba(10, 40, 32, 0.42);
+  --shadow: 0 34px 70px -52px rgba(0, 0, 0, 0.9);
 }

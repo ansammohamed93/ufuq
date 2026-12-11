@@ -1,5 +1,4 @@
 import { useLang } from "../hooks/useLang.jsx";
-import "../styles/chrome.css";
 
 export default function DemoNotice() {
   const { t } = useLang();

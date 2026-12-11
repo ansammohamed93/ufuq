@@ -2,43 +2,40 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
 import { useTheme } from "../hooks/useTheme.jsx";
-import "../styles/chrome.css";
+import { useScrolled } from "../hooks/useScrolled.js";
 
 const navItems = [
   { to: "/", key: "home" },
-  { to: "/properties", key: "properties" },
+  { to: "/properties", key: "units" },
+  { to: "/areas", key: "areas" },
   { to: "/about", key: "about" },
-  { to: "/reviews", key: "reviews" },
   { to: "/contact", key: "contact" },
 ];
 
 export default function Header() {
   const { t, isAr, toggle } = useLang();
   const { isDark, toggle: toggleTheme } = useTheme();
-  const [open, setOpen] = useState(false);
+  const scrolled = useScrolled(40);
   const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  const overHero = pathname === "/" && !scrolled;
 
+  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === "Escape") setOpen(false);
-    };
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   return (
-    <header className="header">
-      <div className="container header__bar">
+    <header className={`header ${scrolled ? "header--solid" : ""} ${overHero ? "header--over" : ""}`.trim()}>
+      <div className="header__bar">
         <Link to="/" className="header__brand">
           <span className="header__mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4 11.2 12 5l8 6.2" />
-              <path d="M6.4 9.9V19h11.2V9.9" />
-              <path d="M10.2 19v-4.4h3.6V19" />
+              <path d="M4 17h16" />
+              <path d="M6.5 17V9.5L12 6l5.5 3.5V17" />
             </svg>
           </span>
           <span className="header__name">
@@ -59,12 +56,7 @@ export default function Header() {
           <button type="button" className="header__icon" onClick={toggle} aria-label={t.common.langLabel}>
             {isAr ? "EN" : "ع"}
           </button>
-          <button
-            type="button"
-            className="header__icon"
-            onClick={toggleTheme}
-            aria-label={isDark ? t.common.themeToLight : t.common.themeToDark}
-          >
+          <button type="button" className="header__icon" onClick={toggleTheme} aria-label={isDark ? t.common.themeToLight : t.common.themeToDark}>
             {isDark ? (
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="4.1" />
@@ -79,33 +71,28 @@ export default function Header() {
           <Link to="/contact" className="btn btn--solid header__book">
             {t.common.book}
           </Link>
-          <button
-            type="button"
-            className="header__burger"
-            aria-expanded={open}
-            aria-controls="header-panel"
-            aria-label={t.common.menu}
-            onClick={() => setOpen((v) => !v)}
-          >
+          <button type="button" className="header__burger" aria-expanded={open} aria-controls="header-panel" aria-label={t.common.menu} onClick={() => setOpen((v) => !v)}>
             <span />
           </button>
         </div>
       </div>
 
-      <div className="header__panel" id="header-panel" hidden={!open}>
-        <ul>
-          {navItems.map((item) => (
-            <li key={item.to}>
-              <NavLink to={item.to} end={item.to === "/"} className="header__link">
-                {t.nav[item.key]}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-        <Link to="/contact" className="btn btn--solid">
-          {t.common.book}
-        </Link>
-      </div>
+      {open && (
+        <div className="header__panel" id="header-panel">
+          <ul>
+            {navItems.map((item) => (
+              <li key={item.to}>
+                <NavLink to={item.to} end={item.to === "/"} className="header__link">
+                  {t.nav[item.key]}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+          <Link to="/contact" className="btn btn--solid">
+            {t.common.book}
+          </Link>
+        </div>
+      )}
     </header>
   );
 }

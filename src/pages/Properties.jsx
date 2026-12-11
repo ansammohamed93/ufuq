@@ -1,44 +1,54 @@
-import { Link } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
+import UnitCard from "../components/UnitCard.jsx";
+import Reveal from "../components/Reveal.jsx";
+import { useUnits } from "../hooks/useUnits.js";
 import { useLang } from "../hooks/useLang.jsx";
-import Price from "../components/Price.jsx";
+import { usePageTitle } from "../hooks/usePageTitle.js";
 import "../styles/pages.css";
 
+const FILTERS = ["all", "flat", "villa", "chalet"];
+
 export default function Properties() {
-  const { t, isAr } = useLang();
-  const p = t.properties;
+  const { units } = useUnits();
+  const { t } = useLang();
+  const [params, setParams] = useSearchParams();
+  const active = params.get("type") || "all";
+  usePageTitle(t.pages.properties.title);
+
+  const shown = active === "all" ? units : units.filter((u) => u.type === active);
+  const label = (key) => (key === "all" ? t.pages.properties.all : t.areas.items.find((i) => i.key === key)?.name || key);
 
   return (
-    <div className="container page">
-      <div className="pagehead">
-        <p className="eyebrow">{p.eyebrow}</p>
-        <h1>{p.title}</h1>
-        <p>{p.subtitle}</p>
-      </div>
+    <div className="container">
+      <header className="page-head">
+        <h1 className="page-head__title">{t.pages.properties.title}</h1>
+        <p className="lead">{t.pages.properties.lead}</p>
+      </header>
 
-      <div style={{ marginBlockStart: "clamp(18px, 2.6vw, 30px)" }}>
-        {p.items.map((u, i) => (
-          <Link key={u.id} className="prow" to={"/properties/" + u.id}>
-            <span className="prow__idx">{String(i + 1).padStart(2, "0")}</span>
-            <span className="prow__name">
-              {u.title}
-              <small>
-                {u.district} · {u.type}
-              </small>
-            </span>
-            <span className="prow__meta prow__meta--dur">
-              {u.area} {p.areaUnit}
-            </span>
-            <span className="prow__meta">
-              <Price value={u.price} currency={t.common.currency} />
-            </span>
-            <span className="prow__go" aria-hidden="true">
-              {isAr ? "←" : "→"}
-            </span>
-          </Link>
+      <div className="filters">
+        {FILTERS.map((key) => (
+          <button
+            key={key}
+            type="button"
+            className={`chip ${active === key ? "is-on" : ""}`.trim()}
+            onClick={() => (key === "all" ? setParams({}) : setParams({ type: key }))}
+          >
+            {label(key)}
+          </button>
         ))}
       </div>
 
-      <p style={{ marginBlockStart: 16, fontSize: "0.78rem", color: "var(--ink-faint)" }}>{p.note}</p>
+      {shown.length === 0 ? (
+        <p className="lead" style={{ paddingBlock: 40 }}>{t.pages.properties.empty}</p>
+      ) : (
+        <div className="grid">
+          {shown.map((unit, i) => (
+            <Reveal key={unit.id} delay={(i % 3) * 70}>
+              <UnitCard unit={unit} />
+            </Reveal>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

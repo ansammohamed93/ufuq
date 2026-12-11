@@ -1,74 +1,34 @@
+import Photo from "../components/Photo.jsx";
+import Contacts from "../components/Contacts.jsx";
+import Reveal from "../components/Reveal.jsx";
 import { useLang } from "../hooks/useLang.jsx";
+import { usePageTitle } from "../hooks/usePageTitle.js";
 import "../styles/pages.css";
 
 export default function About() {
   const { t } = useLang();
-  const a = t.about;
-  const s = t.services;
-  const pr = t.process;
+  usePageTitle(t.pages.about.title);
 
   return (
-    <div className="container page">
-      <div className="pagehead">
-        <p className="eyebrow">{a.eyebrow}</p>
-        <h1>{a.title}</h1>
-      </div>
+    <div className="container">
+      <header className="page-head">
+        <h1 className="page-head__title">{t.pages.about.title}</h1>
+        <p className="lead">{t.pages.about.lead}</p>
+      </header>
 
-      <div className="about__grid">
-        <p className="about__text">{a.text}</p>
-        <ul className="features">
-          {a.features.map((f) => (
-            <li key={f.title}>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <section className="section">
-        <div className="section__head">
-          <div>
-            <p className="eyebrow">{s.eyebrow}</p>
-            <h2 style={{ marginBlockStart: 8 }}>{s.title}</h2>
-          </div>
-          <p style={{ fontSize: "0.84rem", color: "var(--ink-soft)", maxWidth: "24rem" }}>{s.subtitle}</p>
-        </div>
-        <ul className="features" style={{ marginBlockStart: "clamp(18px, 2.6vw, 28px)" }}>
-          {s.items.map((item) => (
-            <li key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </li>
-          ))}
-        </ul>
-        {s.note ? (
-          <p style={{ marginBlockStart: 14, fontSize: "0.8rem", color: "var(--ink-faint)" }}>{s.note}</p>
-        ) : null}
-      </section>
-
-      {pr && pr.steps ? (
-        <section className="section">
-          <div className="section__head">
-            <div>
-              <p className="eyebrow">{pr.eyebrow}</p>
-              <h2 style={{ marginBlockStart: 8 }}>{pr.title}</h2>
-            </div>
-            <p style={{ fontSize: "0.84rem", color: "var(--ink-soft)", maxWidth: "24rem" }}>{pr.subtitle}</p>
-          </div>
-          <ol className="steps">
-            {pr.steps.map((step, i) => (
-              <li key={typeof step === "string" ? step : step.title}>
-                <span className="steps__num">{i + 1}</span>
-                <div>
-                  <h3>{typeof step === "string" ? step : step.title}</h3>
-                  {typeof step === "string" ? null : <p>{step.text}</p>}
-                </div>
-              </li>
+      <Reveal className="about-grid">
+        <Photo name="architect.jpg" />
+        <div style={{ display: "grid", gap: 18 }}>
+          <p className="lead">{t.pages.about.p1}</p>
+          <p className="lead">{t.pages.about.p2}</p>
+          <ul className="principles">
+            {t.pages.about.principles.map((p) => (
+              <li key={p}>{p}</li>
             ))}
-          </ol>
-        </section>
-      ) : null}
+          </ul>
+          <Contacts />
+        </div>
+      </Reveal>
     </div>
   );
 }

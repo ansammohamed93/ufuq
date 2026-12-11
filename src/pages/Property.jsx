@@ -1,121 +1,99 @@
-import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { useLang } from "../hooks/useLang.jsx";
+import Photo from "../components/Photo.jsx";
+import UnitCard from "../components/UnitCard.jsx";
 import Contacts from "../components/Contacts.jsx";
-import Price from "../components/Price.jsx";
+import Reveal from "../components/Reveal.jsx";
+import { useUnits } from "../hooks/useUnits.js";
+import { useLang } from "../hooks/useLang.jsx";
+import { usePageTitle } from "../hooks/usePageTitle.js";
+import { img } from "../lib/asset.js";
+import { price } from "../lib/format.js";
+import { site } from "../content/site.js";
 import "../styles/pages.css";
 
 export default function Property() {
   const { id } = useParams();
-  const { t, setPageTitle, isAr } = useLang();
-  const p = t.properties;
-  const unit = p.items.find((u) => u.id === id);
-
-  useEffect(() => {
-    setPageTitle(unit ? unit.title + " | " + t.common.brand : null);
-    return () => setPageTitle(null);
-  }, [unit, setPageTitle, t.common.brand]);
+  const { units } = useUnits();
+  const { t } = useLang();
+  const unit = units.find((u) => u.id === id);
+  usePageTitle(unit ? t.units[unit.id].name : t.pages.properties.title);
 
   if (!unit) {
     return (
-      <div className="container page">
-        <div className="pagehead">
-          <h1>{p.eyebrow}</h1>
-        </div>
-        <p style={{ marginBlockStart: 18 }}>
-          <Link className="back" to="/properties">
-            {p.backTo}
-          </Link>
-        </p>
+      <div className="container" style={{ paddingBlock: 120 }}>
+        <p className="lead">{t.pages.properties.empty}</p>
+        <Link className="btn btn--ghost" to="/properties" style={{ marginBlockStart: 20 }}>{t.common.back}</Link>
       </div>
     );
   }
 
-  const others = p.items.filter((u) => u.id !== unit.id).slice(0, 4);
+  const copy = t.units[unit.id];
+  const others = units.filter((u) => u.id !== unit.id).slice(0, 3);
 
   return (
-    <div className="container page">
-      <Link className="back" to="/properties">
-        {p.backTo}
-      </Link>
-
-      <div className="pagehead" style={{ borderBlockEnd: 0, paddingBlockEnd: 0 }}>
-        <h1>{unit.title}</h1>
-        <p>
-          {unit.district} · {unit.type}
-        </p>
+    <>
+      <div className="unit-hero">
+        <img src={img(unit.img)} alt="" />
+        <div className="unit-hero__veil" />
+        <div className="unit-hero__copy">
+          <p className="unit-hero__meta">{copy.type} · {t.common.city}</p>
+          <h1 className="unit-hero__title">{copy.name}</h1>
+        </div>
       </div>
 
-      <div className="pdetail__grid">
+      <div className="container unit-body">
         <div>
-          <div className="pdetail__figure">
-            <img src={import.meta.env.BASE_URL + unit.img} alt={unit.title} />
-          </div>
-          <p className="pdetail__lead">{unit.text}</p>
-          <div className="pdetail__next">
-            <p className="eyebrow">{p.priceLabel}</p>
-            <p className="pdetail__price">
-              <Price value={unit.price} currency={t.common.currency} />
-            </p>
-            <div className="pdetail__actions">
-              <Link className="btn btn--solid" to="/contact">
-                {t.common.book}
-              </Link>
-              <Contacts />
-            </div>
-          </div>
+          <p className="lead">{copy.text}</p>
+          <dl className="unit-facts" style={{ marginBlockStart: 30 }}>
+            <div><dt>{t.spot.facts.area}</dt><dd>{unit.area} م²</dd></div>
+            <div><dt>{t.spot.facts.beds}</dt><dd>{unit.beds}</dd></div>
+            <div><dt>{t.spot.facts.baths}</dt><dd>{unit.baths}</dd></div>
+            <div><dt>{t.spot.facts.floor}</dt><dd>{unit.floor || "—"}</dd></div>
+            <div><dt>{t.pages.property.status}</dt><dd>{t.avail.status[unit.status]}</dd></div>
+          </dl>
         </div>
 
-        <dl className="pdetail__facts">
-          <div>
-            <dt>{p.area}</dt>
-            <dd>
-              {unit.area} {p.areaUnit}
-            </dd>
-          </div>
-          <div>
-            <dt>{p.beds}</dt>
-            <dd>{unit.beds}</dd>
-          </div>
-          <div>
-            <dt>{p.baths}</dt>
-            <dd>{unit.baths}</dd>
-          </div>
-          <div>
-            <dt>{p.ref}</dt>
-            <dd>{unit.ref}</dd>
-          </div>
-        </dl>
+        <aside className="unit-side">
+          <p className="unit-side__price">{price(unit.price, t.common.currency)}</p>
+          <p className="unit-side__status">{t.avail.status[unit.status]} · {unit.area} م²</p>
+          <a className="btn btn--solid" href={site.whatsapp} target="_blank" rel="noreferrer">{t.pages.property.cta}</a>
+          <Contacts />
+        </aside>
       </div>
 
-      <section className="section">
-        <div className="section__head">
-          <h2>{p.otherTitle}</h2>
-          <Link className="link" to="/properties">
-            {p.all}
-          </Link>
-        </div>
-        {others.map((u, i) => (
-          <Link key={u.id} className="prow" to={"/properties/" + u.id}>
-            <span className="prow__idx">{String(i + 1).padStart(2, "0")}</span>
-            <span className="prow__name">
-              {u.title}
-              <small>
-                {u.district} · {u.type}
-              </small>
-            </span>
-            <span className="prow__meta prow__meta--dur">
-              {u.area} {p.areaUnit}
-            </span>
-            <span className="prow__meta">
-              <Price value={u.price} currency={t.common.currency} />
-            </span>
-            <span className="prow__go" aria-hidden="true">
-              {isAr ? "←" : "→"}
-            </span>
-          </Link>
+      <div className="container gallery">
+        {unit.gallery.map((name) => (
+          <Photo key={name} name={name} />
         ))}
-      </section>
-    </div>
+        <Photo name="u-living.jpg" />
+      </div>
+
+      <div className="container">
+        <Reveal className="sec-head">
+          <div>
+            <p className="eyebrow">{t.pages.property.plan}</p>
+            <h2 className="h2">{t.plan.title}</h2>
+          </div>
+        </Reveal>
+        <div className="plan" style={{ paddingBlockEnd: 40 }}>
+          {t.plan.steps.map((step, i) => (
+            <Reveal className="plan__step" key={step.title} delay={i * 80}>
+              <span className="plan__num">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="plan__title">{step.title}</h3>
+              <p className="plan__text">{step.text}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+
+      <div className="container other">
+        <p className="eyebrow" style={{ marginBlockEnd: 24 }}>{t.pages.property.others}</p>
+        <div className="grid" style={{ paddingBlockStart: 0 }}>
+          {others.map((u) => (
+            <UnitCard key={u.id} unit={u} />
+          ))}
+        </div>
+      </div>
+    </>
   );
 }

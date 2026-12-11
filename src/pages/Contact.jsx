@@ -1,40 +1,43 @@
-import { useLang } from "../hooks/useLang.jsx";
+import Photo from "../components/Photo.jsx";
 import Contacts from "../components/Contacts.jsx";
+import Reveal from "../components/Reveal.jsx";
+import { useLang } from "../hooks/useLang.jsx";
+import { usePageTitle } from "../hooks/usePageTitle.js";
+import { site } from "../content/site.js";
 import "../styles/pages.css";
 
 export default function Contact() {
   const { t } = useLang();
-  const c = t.contact;
+  usePageTitle(t.pages.contact.title);
 
   return (
-    <div className="container page">
-      <div className="pagehead">
-        <p className="eyebrow">{c.eyebrow}</p>
-        <h1>{c.title}</h1>
-        <p>{t.common.city}</p>
-      </div>
+    <div className="container">
+      <header className="page-head">
+        <h1 className="page-head__title">{t.pages.contact.title}</h1>
+        <p className="lead">{t.pages.contact.lead}</p>
+      </header>
 
-      <div className="contact__grid">
-        <section className="contact__block">
-          <h2>{c.hoursTitle}</h2>
-          <dl className="hours">
-            {c.hours.map((h) => (
-              <div key={h.days}>
-                <dt>{h.days}</dt>
-                <dd>{h.time}</dd>
-              </div>
+      <Reveal className="contact-grid">
+        <div style={{ display: "grid", gap: 26 }}>
+          <div className="contact-block">
+            <p className="contact-block__label">{t.contact.hoursTitle}</p>
+            {t.contact.hours.map((h) => (
+              <p className="contact-block__value" key={h.days}>{h.days} · {h.time}</p>
             ))}
-          </dl>
-        </section>
-
-        <section className="contact__block">
-          <h2>{c.whatsappTitle}</h2>
-          <p>{c.whatsappText}</p>
-          <div className="contact__actions">
+          </div>
+          <div className="contact-block">
+            <p className="contact-block__label">{t.common.city}</p>
+            <a className="btn btn--text" href={`https://maps.google.com/?q=${encodeURIComponent(site.mapQuery)}`} target="_blank" rel="noreferrer" style={{ justifySelf: "start" }}>
+              {t.pages.contact.map}
+            </a>
+          </div>
+          <div className="contact-block">
+            <p className="contact-block__label">{t.nav.contact}</p>
             <Contacts />
           </div>
-        </section>
-      </div>
+        </div>
+        <Photo name="keys.jpg" />
+      </Reveal>
     </div>
   );
 }
